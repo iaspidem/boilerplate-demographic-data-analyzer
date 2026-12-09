@@ -22,8 +22,8 @@ def calculate_demographic_data(print_data=True):
     lower_education = df[~df['education'].isin(('Bachelors', 'Masters', 'Doctorate'))]
 
     # percentage with salary >50K
-    higher_education_rich = round(len(higher_education[higher_education['salary']=='>50K']) * 100 / len(df), 1)
-    lower_education_rich = round(len(lower_education[lower_education['salary']=='>50K']) * 100 / len(df), 1)
+    higher_education_rich = round(len(higher_education[higher_education['salary']=='>50K']) * 100 / len(higher_education), 1)
+    lower_education_rich = round(len(lower_education[lower_education['salary']=='>50K']) * 100 / len(lower_education), 1)
 
     # What is the minimum number of hours a person works per week (hours-per-week feature)?
     min_work_hours = df['hours-per-week'].min()
