@@ -34,8 +34,11 @@ def calculate_demographic_data(print_data=True):
     rich_percentage = round(len(num_min_workers[num_min_workers['salary']=='>50K']) * 100 / len(df), 1)
 
     # What country has the highest percentage of people that earn >50K?
-    highest_earning_country = None
-    highest_earning_country_percentage = None
+    country_population = df['native-country'].value_counts()
+    country_population_rich = df[df['salary'] == ">50K"]['native-country'].value_counts()
+
+    highest_earning_country = (country_population_rich / country_population).sort_values(ascending=False).index[0]
+    highest_earning_country_percentage = round((country_population_rich / country_population).max() * 100, 1)
 
     # Identify the most popular occupation for those who earn >50K in India.
     top_IN_occupation = None
