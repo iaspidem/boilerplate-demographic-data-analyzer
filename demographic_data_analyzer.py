@@ -31,7 +31,7 @@ def calculate_demographic_data(print_data=True):
     # What percentage of the people who work the minimum number of hours per week have a salary of >50K?
     num_min_workers = df[df['hours-per-week']==min_work_hours]
 
-    rich_percentage = round(len(num_min_workers[num_min_workers['salary']=='>50K']) * 100 / len(df), 1)
+    rich_percentage = round(len(num_min_workers[num_min_workers['salary']=='>50K']) * 100 / len(num_min_workers), 1)
 
     # What country has the highest percentage of people that earn >50K?
     country_population = df['native-country'].value_counts()
